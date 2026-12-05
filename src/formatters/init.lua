@@ -38,6 +38,10 @@ local function tostr(arg)
     return tostring(arg)
   end
 
+  if math.type and math.type(arg) == "integer" then
+    return tostring(arg)
+  end
+
   if arg ~= arg then
     return "NaN"
   elseif arg == 1/0 then
