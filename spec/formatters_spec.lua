@@ -35,6 +35,9 @@ describe("Test Formatters", function()
     assert.is.same(assert:format({ 0/0, ["n"] = 1 })[1], "(number) NaN")
     assert.is.same(assert:format({ 1/0, ["n"] = 1 })[1], "(number) Inf")
     assert.is.same(assert:format({ -1/0, ["n"] = 1 })[1], "(number) -Inf")
+    if math.type then
+      assert.is.same(assert:format({ math.maxinteger, n = 1 })[1], "(number) "..tostring(math.maxinteger))
+    end
   end)
 
   it("Checks to see if tables are recursively serialized", function()
